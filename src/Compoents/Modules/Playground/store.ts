@@ -7,11 +7,11 @@ export const LANGS = {
     file: "main.js",
     code: '// Online JavaScript editor\nconsole.log("Hello, ByteSuite!");\n',
   },
-  // typescript: {
-  //   label: "TS",
-  //   file: "main.ts",
-  //   code: 'const greet = (n: string): string => `Hello, ${n}!`;\nconsole.log(greet("ByteSuite"));\n',
-  // },
+  typescript: {
+    label: "TS",
+    file: "main.ts",
+    code: 'const greet = (n: string): string => `Hello, ${n}!`;\nconsole.log(greet("ByteSuite"));\n',
+  },
   // python: {
   //   label: "PY",
   //   file: "main.py",
