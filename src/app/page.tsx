@@ -1,8 +1,4 @@
-import React from 'react';
+import { redirect } from 'next/navigation';
 export default function WelcomeScreen() {
-    return (
-        <div>
-            <h1>Welcome to ByteSuite</h1>
-        </div>
-    );
+   redirect('/playground');
 }
