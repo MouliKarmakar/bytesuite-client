@@ -8,7 +8,7 @@ import {
 } from "@/Components/Modules/Playground/store";
 import CodePane from "@/Components/Modules/Playground/CodePane";
 import ApiClient from "@/Components/Modules/Playground/ApiClient";
-import styles from "@/Compoents/Modules/Playground/Playground.module.css";
+import styles from "@/Components/Modules/Playground/Playground.module.css";
 import Button from "@/Components/Common/CustomButton/Button";
 
 const emptySubscribe = () => () => {};
