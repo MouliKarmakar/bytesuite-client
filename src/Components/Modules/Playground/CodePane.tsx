@@ -4,7 +4,7 @@ import { useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { Play, Eraser } from "lucide-react";
 import { usePlaygroundStore, LANGS } from "./store";
-import Button from "@/Compoents/Common/CustomButton/Button";
+import Button from "@/Components/Common/CustomButton/Button";
 import styles from "./Playground.module.css";
 
 const Monaco = dynamic(() => import("@monaco-editor/react"), { ssr: false });
@@ -13,7 +13,9 @@ async function runJs(code: string): Promise<string> {
   const out: string[] = [];
   const fmt = (args: unknown[]) =>
     args
-      .map((x) => (typeof x === "object" ? JSON.stringify(x, null, 2) : String(x)))
+      .map((x) =>
+        typeof x === "object" ? JSON.stringify(x, null, 2) : String(x),
+      )
       .join(" ");
   const mockConsole = {
     log: (...args: unknown[]) => out.push(fmt(args)),
@@ -21,7 +23,9 @@ async function runJs(code: string): Promise<string> {
     warn: (...args: unknown[]) => out.push(fmt(args)),
   };
   try {
-    await new Function("console", `return (async()=>{${code}\n})()`)(mockConsole);
+    await new Function("console", `return (async()=>{${code}\n})()`)(
+      mockConsole,
+    );
   } catch (e) {
     out.push(String(e));
   }
@@ -29,7 +33,8 @@ async function runJs(code: string): Promise<string> {
 }
 
 export default function CodePane() {
-  const { lang, codes, output, running, theme, set, setCode } = usePlaygroundStore();
+  const { lang, codes, output, running, theme, set, setCode } =
+    usePlaygroundStore();
   const cfg = LANGS[lang];
   const code = codes[lang] ?? cfg.code;
 

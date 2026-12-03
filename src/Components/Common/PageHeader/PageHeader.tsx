@@ -1,14 +1,14 @@
 "use client";
 import React, { useSyncExternalStore } from "react";
 import styles from "./PageHeader.module.css";
-import {LucideIcon, Moon, Sun, Zap } from "lucide-react";
+import { LucideIcon, Moon, Sun, Zap } from "lucide-react";
 import {
   PlaygroundMode,
   usePlaygroundStore,
-} from "@/Compoents/Modules/Playground/store";
-import Button from "@/Compoents/Common/CustomButton/Button";
-import { headerTabs,headerTabsType } from "./PageHeaderConstants";
-const emptySubscribe = () => () => { };
+} from "@/Components/Modules/Playground/store";
+import Button from "@/Components/Common/CustomButton/Button";
+import { headerTabs, headerTabsType } from "./PageHeaderConstants";
+const emptySubscribe = () => () => {};
 
 export default function PageHeader({
   children,
@@ -19,7 +19,7 @@ export default function PageHeader({
   const ready = useSyncExternalStore(
     emptySubscribe,
     () => true,
-    () => false
+    () => false,
   );
   const activeMode = ready ? mode : "code";
   const activeTheme = ready ? theme : "dark";
@@ -43,11 +43,9 @@ export default function PageHeader({
             ByteSuite
           </div>
           <nav className={styles.nav}>
-            {
-              headerTabs.map((tab:headerTabsType) => (
-                renderTab(tab.code, tab.Icon, tab.label)
-              ))
-            }
+            {headerTabs.map((tab: headerTabsType) =>
+              renderTab(tab.code, tab.Icon, tab.label),
+            )}
           </nav>
         </div>
         <div className={styles.headerRight}>

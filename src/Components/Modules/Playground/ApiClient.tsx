@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Send } from "lucide-react";
-import Button from "@/Compoents/Common/CustomButton/Button";
+import Button from "@/Components/Common/CustomButton/Button";
 import styles from "./Playground.module.css";
 
 const METHOD_CLASSES = {
@@ -26,7 +26,9 @@ type ApiResponse =
 
 export default function ApiClient() {
   const [method, setMethod] = useState<HttpMethod>("GET");
-  const [url, setUrl] = useState("https://jsonplaceholder.typicode.com/todos/1");
+  const [url, setUrl] = useState(
+    "https://jsonplaceholder.typicode.com/todos/1",
+  );
   const [body, setBody] = useState('{\n  "title": "hello"\n}');
   const [res, setRes] = useState<ApiResponse | null>(null);
   const [tab, setTab] = useState<"body" | "headers">("body");
@@ -59,8 +61,7 @@ export default function ApiClient() {
       });
     } catch {
       setRes({
-        error:
-          "Request failed (likely CORS). The backend proxy will fix this.",
+        error: "Request failed (likely CORS). The backend proxy will fix this.",
       });
     } finally {
       setSending(false);
@@ -123,7 +124,11 @@ export default function ApiClient() {
             </button>
             {res && !("error" in res) && (
               <span className={styles.statusMeta}>
-                <b className={res.status < 400 ? styles.statusOk : styles.statusErr}>
+                <b
+                  className={
+                    res.status < 400 ? styles.statusOk : styles.statusErr
+                  }
+                >
                   {res.status}
                 </b>{" "}
                 · {res.ms}ms · {res.size}B

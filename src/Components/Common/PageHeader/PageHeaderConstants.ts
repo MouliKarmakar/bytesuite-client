@@ -1,5 +1,5 @@
 import { Code2, Globe, Radio } from "lucide-react";
-import { PlaygroundMode } from "@/Compoents/Modules/Playground/store";
+import { PlaygroundMode } from "@/Components/Modules/Playground/store";
 import { LucideIcon } from "lucide-react";
 
 export interface headerTabsType {
