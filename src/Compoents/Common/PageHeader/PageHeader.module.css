@@ -1,0 +1,42 @@
+.header {
+    display: flex;
+    height: 3rem;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--pg-border);
+    background-color: var(--pg-surface-header);
+    backdrop-filter: blur(8px);
+    padding: 0 1rem;
+    flex-shrink: 0;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.brandIcon {
+    color: #3b82f6;
+}
+
+.nav {
+    display: flex;
+    gap: 0.25rem;
+    max-width: 500px;
+    overflow-x: scroll;
+}
+
+.headerRight {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}

@@ -1,0 +1,17 @@
+import { Code2, Globe, Radio } from "lucide-react";
+import { PlaygroundMode } from "@/Compoents/Modules/Playground/store";
+import { LucideIcon } from "lucide-react";
+
+export interface headerTabsType {
+    code: PlaygroundMode;
+    label: string;
+    Icon: LucideIcon;
+}
+export const headerTabs: headerTabsType[] = [
+    { code: 'code', label: 'Code', Icon: Code2 },
+    { code: 'html', label: 'HTML', Icon: Code2 },
+    { code: 'react', label: 'React', Icon: Radio },
+    { code: 'angular', label: 'Angular', Icon: Radio },
+    { code: 'vue', label: 'Vue', Icon: Radio },
+    { code: 'api', label: 'API Client', Icon: Globe }
+]

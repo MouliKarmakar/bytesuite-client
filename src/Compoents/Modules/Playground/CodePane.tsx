@@ -4,6 +4,7 @@ import { useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { Play, Eraser } from "lucide-react";
 import { usePlaygroundStore, LANGS } from "./store";
+import Button from "@/Compoents/Common/CustomButton/Button";
 import styles from "./Playground.module.css";
 
 const Monaco = dynamic(() => import("@monaco-editor/react"), { ssr: false });
@@ -91,23 +92,14 @@ export default function CodePane() {
         <div className={styles.paneToolbar}>
           <span className={styles.fileName}>{cfg.file}</span>
           <div className={styles.toolbarActions}>
-            <button
-              type="button"
-              onClick={() => setCode("")}
-              className={styles.secondaryBtn}
-            >
+            <Button variant="secondary" onClick={() => setCode("")}>
               <Eraser size={14} />
               Clear
-            </button>
-            <button
-              type="button"
-              onClick={run}
-              disabled={running}
-              className={styles.primaryBtn}
-            >
+            </Button>
+            <Button variant="primary" onClick={run} disabled={running}>
               <Play size={14} />
               Run <kbd className={styles.kbd}>⌘↵</kbd>
-            </button>
+            </Button>
           </div>
         </div>
         <div className={styles.editorWrap}>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Send } from "lucide-react";
+import Button from "@/Compoents/Common/CustomButton/Button";
 import styles from "./Playground.module.css";
 
 const METHOD_CLASSES = {
@@ -88,15 +89,10 @@ export default function ApiClient() {
           className={styles.urlInput}
           aria-label="Request URL"
         />
-        <button
-          type="button"
-          onClick={send}
-          disabled={sending}
-          className={styles.primaryBtn}
-        >
+        <Button variant="primary" onClick={send} disabled={sending}>
           <Send size={14} />
           {sending ? "Sending…" : "Send"}
-        </button>
+        </Button>
       </div>
       <div className={styles.splitGrid}>
         <div className={styles.apiBodyPane}>

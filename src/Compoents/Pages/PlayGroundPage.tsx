@@ -9,6 +9,7 @@ import {
 import CodePane from "@/Compoents/Modules/Playground/CodePane";
 import ApiClient from "@/Compoents/Modules/Playground/ApiClient";
 import styles from "@/Compoents/Modules/Playground/Playground.module.css";
+import Button from "@/Compoents/Common/CustomButton/Button";
 
 const emptySubscribe = () => () => {};
 
@@ -35,17 +36,15 @@ export default function PlayGroundPage() {
         {mode === "code" && (
           <aside className={styles.sidebar}>
             {(Object.keys(LANGS) as Lang[]).map((l) => (
-              <button
+              <Button
                 key={l}
-                type="button"
+                variant="lang"
+                active={lang === l}
                 title={l}
                 onClick={() => set({ lang: l })}
-                className={`${styles.langBtn} ${
-                  lang === l ? styles.langBtnActive : ""
-                }`}
               >
                 {LANGS[l].label}
-              </button>
+              </Button>
             ))}
           </aside>
         )}
