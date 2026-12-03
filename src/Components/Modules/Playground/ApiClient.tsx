@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Send } from "lucide-react";
+import Button from "@/Components/Common/CustomButton/Button";
 import styles from "./Playground.module.css";
 
 const METHOD_CLASSES = {
@@ -25,7 +26,9 @@ type ApiResponse =
 
 export default function ApiClient() {
   const [method, setMethod] = useState<HttpMethod>("GET");
-  const [url, setUrl] = useState("https://jsonplaceholder.typicode.com/todos/1");
+  const [url, setUrl] = useState(
+    "https://jsonplaceholder.typicode.com/todos/1",
+  );
   const [body, setBody] = useState('{\n  "title": "hello"\n}');
   const [res, setRes] = useState<ApiResponse | null>(null);
   const [tab, setTab] = useState<"body" | "headers">("body");
@@ -58,8 +61,7 @@ export default function ApiClient() {
       });
     } catch {
       setRes({
-        error:
-          "Request failed (likely CORS). The backend proxy will fix this.",
+        error: "Request failed (likely CORS). The backend proxy will fix this.",
       });
     } finally {
       setSending(false);
@@ -88,15 +90,10 @@ export default function ApiClient() {
           className={styles.urlInput}
           aria-label="Request URL"
         />
-        <button
-          type="button"
-          onClick={send}
-          disabled={sending}
-          className={styles.primaryBtn}
-        >
+        <Button variant="primary" onClick={send} disabled={sending}>
           <Send size={14} />
           {sending ? "Sending…" : "Send"}
-        </button>
+        </Button>
       </div>
       <div className={styles.splitGrid}>
         <div className={styles.apiBodyPane}>
@@ -127,7 +124,11 @@ export default function ApiClient() {
             </button>
             {res && !("error" in res) && (
               <span className={styles.statusMeta}>
-                <b className={res.status < 400 ? styles.statusOk : styles.statusErr}>
+                <b
+                  className={
+                    res.status < 400 ? styles.statusOk : styles.statusErr
+                  }
+                >
                   {res.status}
                 </b>{" "}
                 · {res.ms}ms · {res.size}B

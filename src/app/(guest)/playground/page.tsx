@@ -1,8 +1,6 @@
 import React from "react";
-import PlayGroundPage from "@/Compoents/Pages/PlayGroundPage";
+import PlayGroundPage from "@/Components/Pages/PlayGroundPage";
 
 export default function Playground() {
-    return (
-        <PlayGroundPage/>
-    );
+  return <PlayGroundPage />;
 }

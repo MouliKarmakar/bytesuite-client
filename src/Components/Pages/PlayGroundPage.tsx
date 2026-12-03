@@ -5,10 +5,11 @@ import {
   usePlaygroundStore,
   LANGS,
   type Lang,
-} from "@/Compoents/Modules/Playground/store";
-import CodePane from "@/Compoents/Modules/Playground/CodePane";
-import ApiClient from "@/Compoents/Modules/Playground/ApiClient";
-import styles from "@/Compoents/Modules/Playground/Playground.module.css";
+} from "@/Components/Modules/Playground/store";
+import CodePane from "@/Components/Modules/Playground/CodePane";
+import ApiClient from "@/Components/Modules/Playground/ApiClient";
+import styles from "@/Components/Modules/Playground/Playground.module.css";
+import Button from "@/Components/Common/CustomButton/Button";
 
 const emptySubscribe = () => () => {};
 
@@ -17,7 +18,7 @@ export default function PlayGroundPage() {
   const ready = useSyncExternalStore(
     emptySubscribe,
     () => true,
-    () => false
+    () => false,
   );
 
   if (!ready) return null;
@@ -35,17 +36,15 @@ export default function PlayGroundPage() {
         {mode === "code" && (
           <aside className={styles.sidebar}>
             {(Object.keys(LANGS) as Lang[]).map((l) => (
-              <button
+              <Button
                 key={l}
-                type="button"
+                variant="lang"
+                active={lang === l}
                 title={l}
                 onClick={() => set({ lang: l })}
-                className={`${styles.langBtn} ${
-                  lang === l ? styles.langBtnActive : ""
-                }`}
               >
                 {LANGS[l].label}
-              </button>
+              </Button>
             ))}
           </aside>
         )}

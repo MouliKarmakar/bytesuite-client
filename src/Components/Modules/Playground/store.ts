@@ -30,7 +30,7 @@ export const LANGS = {
 } as const;
 
 export type Lang = keyof typeof LANGS;
-export type PlaygroundMode = "code" | "api";
+export type PlaygroundMode = "code" | "api" | "html" | "react" | "angular" | "vue";
 export type PlaygroundTheme = "dark" | "light";
 
 type PlaygroundState = {
