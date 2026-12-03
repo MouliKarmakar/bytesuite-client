@@ -33,7 +33,7 @@ export default function PageHeader({
     </button>
   );
   return (
-    <div className={styles.shell} data-theme={activeTheme}>
+    <div className={'shell'} data-theme={activeTheme}>
       <header className={styles.header}>
         <div className={styles.headerLeft}>
           <div className={styles.brand}>
