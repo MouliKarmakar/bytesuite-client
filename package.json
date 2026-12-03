@@ -18,6 +18,8 @@
     "react-dom": "19.3.0",
     "sass": "^1.108.2",
     "styled-components": "^6.7.0",
+    "sucrase": "^3.35.1",
+    "typescript": "^5",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
@@ -25,7 +27,6 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "typescript": "^5"
+    "eslint-config-next": "16.4.6"
   }
 }

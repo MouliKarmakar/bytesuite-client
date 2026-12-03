@@ -39,6 +39,16 @@ export default function CodePane() {
 
     if (lang === "javascript") {
       res = await runJs(code);
+    } else if (lang === "typescript") {
+      try {
+        const { transform } = await import("sucrase");
+        const { code: transpiled } = transform(code, {
+          transforms: ["typescript"],
+        });
+        res = await runJs(transpiled);
+      } catch (e) {
+        res = String(e);
+      }
     } else {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL;
       if (!apiUrl) {
