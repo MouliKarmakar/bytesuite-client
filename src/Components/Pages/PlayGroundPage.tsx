@@ -8,6 +8,7 @@ import {
 } from "@/Components/Modules/Playground/store";
 import CodePane from "@/Components/Modules/Playground/CodePane";
 import ApiClient from "@/Components/Modules/Playground/ApiClient";
+import WedPen from "@/Components/Modules/Playground/WedPen";
 import styles from "@/Components/Modules/Playground/Playground.module.css";
 import Button from "@/Components/Common/CustomButton/Button";
 
@@ -49,7 +50,13 @@ export default function PlayGroundPage() {
           </aside>
         )}
         <main className={styles.main}>
-          {mode === "code" ? <CodePane /> : <ApiClient />}
+          {mode === "code" ? (
+            <CodePane />
+          ) : mode === "web_pen" ? (
+            <WedPen />
+          ) : (
+            <ApiClient />
+          )}
         </main>
       </div>
     </>

@@ -26,6 +26,7 @@ export default function PageHeader({
 
   const renderTab = (m: PlaygroundMode, Icon: LucideIcon, label: string) => (
     <Button
+      key={m}
       variant="tab"
       active={activeMode === m}
       onClick={() => set({ mode: m })}
