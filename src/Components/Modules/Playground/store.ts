@@ -17,16 +17,26 @@ export const LANGS = {
     file: "main.py",
     code: 'print("Hello, ByteSuite!")\n',
   },
-  // go: {
-  //   label: "GO",
-  //   file: "main.go",
-  //   code: 'package main\nimport "fmt"\nfunc main() { fmt.Println("Hello, ByteSuite!") }\n',
-  // },
-  // cpp: {
-  //   label: "C++",
-  //   file: "main.cpp",
-  //   code: '#include <iostream>\nint main() { std::cout << "Hello, ByteSuite!\\n"; }\n',
-  // },
+  go: {
+    label: "GO",
+    file: "main.go",
+    code: 'package main\nimport "fmt"\nfunc main() {\n\tfmt.Println("Hello, ByteSuite!")\n}\n',
+  },
+  cpp: {
+    label: "C++",
+    file: "main.cpp",
+    code: '#include <iostream>\nint main() {\n  std::cout << "Hello, ByteSuite!\\n";\n}\n',
+  },
+  java: {
+    label: "JAVA",
+    file: "Main.java",
+    code: 'public class Main {\n  public static void main(String[] args) {\n    System.out.println("Hello, ByteSuite!");\n  }\n}\n',
+  },
+  csharp: {
+    label: "C#",
+    file: "Program.cs",
+    code: 'using System;\nclass Program {\n  static void Main() {\n    Console.WriteLine("Hello, ByteSuite!");\n  }\n}\n',
+  },
 } as const;
 
 export type Lang = keyof typeof LANGS;

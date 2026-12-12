@@ -58,7 +58,7 @@ export default function CodePane() {
         res = String(e);
       }
     } else {
-      const j = await executeCodeApi({ language: lang, code });
+      const j = await executeCodeApi({ language: activeLang, code });
       if (j.error?.message) {
         res = j.error.message;
       } else {
