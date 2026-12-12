@@ -4,6 +4,7 @@ import { useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { Play, Eraser } from "lucide-react";
 import { usePlaygroundStore, LANGS } from "./store";
+import { executeCodeApi } from "@/querries/execute";
 import Button from "@/Components/Common/CustomButton/Button";
 import styles from "./Playground.module.css";
 
@@ -57,21 +58,15 @@ export default function CodePane() {
         res = String(e);
       }
     } else {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-      if (!apiUrl) {
-        res = `[${activeLang}] needs the backend runner (NEXT_PUBLIC_API_URL not configured). JavaScript runs locally in the browser.`;
+      const j = await executeCodeApi({ language: lang, code });
+      if (j.error?.message) {
+        res = j.error.message;
       } else {
-        try {
-          const r = await fetch(`${apiUrl}/api/execute`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ language: activeLang, code }),
-          });
-          const j = await r.json();
-          res = j.stdout ?? j.error?.message ?? JSON.stringify(j);
-        } catch {
-          res = `[${activeLang}] needs the backend runner (coming in the next step). JavaScript runs locally in the browser.`;
+        const parts = [j.stdout, j.stderr].filter(Boolean);
+        if (j.timedOut) {
+          parts.push("[Execution timed out after 5s]");
         }
+        res = parts.join("\n") || "(no output)";
       }
     }
 

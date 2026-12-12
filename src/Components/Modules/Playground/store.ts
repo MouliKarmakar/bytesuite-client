@@ -12,11 +12,11 @@ export const LANGS = {
     file: "main.ts",
     code: 'const greet = (n: string): string => `Hello, ${n}!`;\nconsole.log(greet("ByteSuite"));\n',
   },
-  // python: {
-  //   label: "PY",
-  //   file: "main.py",
-  //   code: 'print("Hello, ByteSuite!")\n',
-  // },
+  python: {
+    label: "PY",
+    file: "main.py",
+    code: 'print("Hello, ByteSuite!")\n',
+  },
   // go: {
   //   label: "GO",
   //   file: "main.go",
