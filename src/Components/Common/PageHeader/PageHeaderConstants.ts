@@ -9,7 +9,7 @@ export interface headerTabsType {
 }
 export const headerTabs: headerTabsType[] = [
     { code: 'code', label: 'Code', Icon: Code2 },
-    { code: 'html', label: 'HTML', Icon: Code2 },
+    { code: 'web_pen', label: 'Web Pen', Icon: Code2 },
     { code: 'react', label: 'React', Icon: Radio },
     { code: 'angular', label: 'Angular', Icon: Radio },
     { code: 'vue', label: 'Vue', Icon: Radio },

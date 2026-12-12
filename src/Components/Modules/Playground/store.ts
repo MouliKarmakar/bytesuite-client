@@ -12,11 +12,11 @@ export const LANGS = {
     file: "main.ts",
     code: 'const greet = (n: string): string => `Hello, ${n}!`;\nconsole.log(greet("ByteSuite"));\n',
   },
-  // python: {
-  //   label: "PY",
-  //   file: "main.py",
-  //   code: 'print("Hello, ByteSuite!")\n',
-  // },
+  python: {
+    label: "PY",
+    file: "main.py",
+    code: 'print("Hello, ByteSuite!")\n',
+  },
   // go: {
   //   label: "GO",
   //   file: "main.go",
@@ -30,7 +30,7 @@ export const LANGS = {
 } as const;
 
 export type Lang = keyof typeof LANGS;
-export type PlaygroundMode = "code" | "api" | "html" | "react" | "angular" | "vue";
+export type PlaygroundMode = "code" | "api" | "web_pen" | "react" | "angular" | "vue";
 export type PlaygroundTheme = "dark" | "light";
 
 type PlaygroundState = {

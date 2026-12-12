@@ -4,6 +4,7 @@ import { useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { Play, Eraser } from "lucide-react";
 import { usePlaygroundStore, LANGS } from "./store";
+import { executeCodeApi } from "@/querries/execute";
 import Button from "@/Components/Common/CustomButton/Button";
 import styles from "./Playground.module.css";
 
@@ -35,17 +36,18 @@ async function runJs(code: string): Promise<string> {
 export default function CodePane() {
   const { lang, codes, output, running, theme, set, setCode } =
     usePlaygroundStore();
-  const cfg = LANGS[lang];
-  const code = codes[lang] ?? cfg.code;
+  const activeLang = lang in LANGS ? lang : "javascript";
+  const cfg = LANGS[activeLang];
+  const code = codes[activeLang] ?? cfg.code;
 
   const run = useCallback(async () => {
     set({ running: true, output: "Running…" });
     const t = performance.now();
     let res = "";
 
-    if (lang === "javascript") {
+    if (activeLang === "javascript") {
       res = await runJs(code);
-    } else if (lang === "typescript") {
+    } else if (activeLang === "typescript") {
       try {
         const { transform } = await import("sucrase");
         const { code: transpiled } = transform(code, {
@@ -56,21 +58,15 @@ export default function CodePane() {
         res = String(e);
       }
     } else {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-      if (!apiUrl) {
-        res = `[${lang}] needs the backend runner (NEXT_PUBLIC_API_URL not configured). JavaScript runs locally in the browser.`;
+      const j = await executeCodeApi({ language: lang, code });
+      if (j.error?.message) {
+        res = j.error.message;
       } else {
-        try {
-          const r = await fetch(`${apiUrl}/api/execute`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ language: lang, code }),
-          });
-          const j = await r.json();
-          res = j.stdout ?? j.error?.message ?? JSON.stringify(j);
-        } catch {
-          res = `[${lang}] needs the backend runner (coming in the next step). JavaScript runs locally in the browser.`;
+        const parts = [j.stdout, j.stderr].filter(Boolean);
+        if (j.timedOut) {
+          parts.push("[Execution timed out after 5s]");
         }
+        res = parts.join("\n") || "(no output)";
       }
     }
 
@@ -78,7 +74,7 @@ export default function CodePane() {
       running: false,
       output: `${res}\n\n— finished in ${Math.round(performance.now() - t)}ms`,
     });
-  }, [lang, code, set]);
+  }, [activeLang, code, set]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -110,7 +106,7 @@ export default function CodePane() {
         <div className={styles.editorWrap}>
           <Monaco
             height="100%"
-            language={lang}
+            language={activeLang}
             value={code}
             onChange={(v) => setCode(v ?? "")}
             theme={theme === "dark" ? "vs-dark" : "vs-light"}
